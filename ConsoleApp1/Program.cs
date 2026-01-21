@@ -133,7 +133,7 @@ namespace HttpNewsPAT1
                     <span class='text'>“It is our choices, Harry, that show what we truly are, far more than our abilities.”</span>
                     <span>by <small class='author'>J.K. Rowling</small></span>
                     <div class='tags'>
-                        <a class='tag'>abilities</a>
+                        <a class='tag'>abilities</a> 
                         <a class='tag'>choices</a>
                     </div>
                 </div>";
