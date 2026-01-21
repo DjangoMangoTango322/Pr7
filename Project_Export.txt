@@ -1,0 +1,357 @@
+﻿PROJECT EXPORT - 01/22/2026 00:54:02
+Project Path: C:\Users\ysupo\Downloads\pr702-d4f7e04f16bafe96a4c386103007c1c82a379020\pr702-d4f7e04f16bafe96a4c386103007c1c82a379020
+Total Files: 6
+
+================================================================================
+FILE: ConsoleApp1.sln
+================================================================================
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35931.197 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleApp1", "ConsoleApp1\ConsoleApp1.csproj", "{5A24F983-50F5-4826-A348-BC6B61A42253}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5A24F983-50F5-4826-A348-BC6B61A42253}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5A24F983-50F5-4826-A348-BC6B61A42253}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5A24F983-50F5-4826-A348-BC6B61A42253}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5A24F983-50F5-4826-A348-BC6B61A42253}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {9A0FEC07-9E06-4CDD-9302-6D34902F533D}
+	EndGlobalSection
+EndGlobal
+
+
+
+================================================================================
+FILE: ConsoleApp1\App.config
+================================================================================
+<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+    <startup> 
+        <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.7.2" />
+    </startup>
+</configuration>
+
+
+================================================================================
+FILE: ConsoleApp1\ConsoleApp1.csproj
+================================================================================
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{5A24F983-50F5-4826-A348-BC6B61A42253}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>ConsoleApp1</RootNamespace>
+    <AssemblyName>ConsoleApp1</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="HtmlAgilityPack, Version=1.12.4.0, Culture=neutral, PublicKeyToken=bd319b19eaf3b43a, processorArchitecture=MSIL">
+      <HintPath>..\packages\HtmlAgilityPack.1.12.4\lib\Net45\HtmlAgilityPack.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
+
+
+================================================================================
+FILE: ConsoleApp1\packages.config
+================================================================================
+<?xml version="1.0" encoding="utf-8"?>
+<packages>
+  <package id="HtmlAgilityPack" version="1.12.4" targetFramework="net472" />
+</packages>
+
+
+================================================================================
+FILE: ConsoleApp1\Program.cs
+================================================================================
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Net;
+using System.Text;
+using HtmlAgilityPack;
+
+namespace HttpNewsPAT1
+{
+    public class Program
+    {
+        static void Main(string[] args)
+        {
+            SetupDebugOutputToFile();
+            Console.WriteLine("Практическая работа №7 — Оценка 3\n");
+
+            try
+            {
+                CookieContainer cookies = new CookieContainer();
+                bool loginOk = SingIn("user", "user", cookies);
+
+                if (!loginOk)
+                {
+                    Console.WriteLine("Не удалось войти. Возможно, нет доступа к локальной сети техникума.");
+                    UseSampleData();
+                    Console.WriteLine("\nНажмите любую клавишу...");
+                    Console.ReadKey();
+                    return;
+                }
+
+                Console.WriteLine("Вход успешен!");
+
+                string html = GetContent(cookies);
+                if (string.IsNullOrEmpty(html))
+                {
+                    UseSampleData();
+                }
+                else
+                {
+                    ParsingHtml(html);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Ошибка: " + ex.Message);
+                UseSampleData();
+            }
+
+            Console.WriteLine("\nНажмите любую клавишу для завершения...");
+            Console.ReadKey();
+        }
+
+        // Авторизация
+        public static bool SingIn(string login, string password, CookieContainer cookies)
+        {
+            try
+            {
+                string url = "http://news.permaviat.ru/ajax/login.php";
+                HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
+                request.Method = "POST";
+                request.ContentType = "application/x-www-form-urlencoded";
+                request.CookieContainer = cookies;
+
+                string postData = $"login={login}&password={password}";
+                byte[] data = Encoding.UTF8.GetBytes(postData);
+                request.ContentLength = data.Length;
+
+                using (var stream = request.GetRequestStream())
+                {
+                    stream.Write(data, 0, data.Length);
+                }
+
+                using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+                {
+                    Debug.WriteLine($"[LOGIN] Успешно: {response.StatusCode}");
+                    using (StreamReader reader = new StreamReader(response.GetResponseStream()))
+                    {
+                        string result = reader.ReadToEnd();
+                        Console.WriteLine("Ответ сервера: " + result.Trim());
+                    }
+                    return true;
+                }
+            }
+            catch (WebException ex)
+            {
+                Debug.WriteLine($"[LOGIN] Ошибка: {ex.Message}");
+                Console.WriteLine("Не удалось подключиться к news.permaviat.ru (нормально вне сети техникума)");
+                return false;
+            }
+        }
+
+        // Получение главной страницы
+        public static string GetContent(CookieContainer cookies)
+        {
+            try
+            {
+                string url = "http://news.permaviat.ru/main";
+                HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
+                request.CookieContainer = cookies;
+                request.UserAgent = "Mozilla/5.0";
+
+                using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+                {
+                    Debug.WriteLine($"[GET] Успешно: {response.StatusCode}");
+                    using (StreamReader reader = new StreamReader(response.GetResponseStream()))
+                    {
+                        return reader.ReadToEnd();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[GET] Ошибка: {ex.Message}");
+                return null;
+            }
+        }
+
+        // ПАРСИНГ — работает с реальной структурой сайта 2025 года!
+        public static void ParsingHtml(string htmlCode)
+        {
+            if (string.IsNullOrEmpty(htmlCode))
+            {
+                Console.WriteLine("HTML пустой.");
+                return;
+            }
+
+            var html = new HtmlDocument();
+            html.LoadHtml(htmlCode);
+
+            var newsDivs = html.DocumentNode.SelectNodes("//div[@class='news']");
+            if (newsDivs == null || newsDivs.Count == 0)
+            {
+                Console.WriteLine("Новости не найдены (по классу 'news').");
+                return;
+            }
+
+            Console.WriteLine($"\nНайдено новостей: {newsDivs.Count}\n");
+
+            foreach (var div in newsDivs)
+            {
+                // Картинка
+                var img = div.SelectSingleNode(".//img");
+                string src = img?.GetAttributeValue("src", "нет фото") ?? "нет фото";
+
+                // Заголовок — теперь в div class="name"
+                var titleNode = div.SelectSingleNode(".//div[@class='name']");
+                string title = titleNode?.InnerText.Trim() ?? "Без заголовка";
+
+                // Описание — следующий div после name
+                var descNode = div.SelectSingleNode(".//div[@class='name']/following-sibling::div[1]")
+                            ?? div.SelectSingleNode(".//div[not(@class='name')]");
+                string desc = descNode?.InnerText.Trim() ?? "Без описания";
+
+                // Чистим от переносов и спецсимволов
+                title = WebUtility.HtmlDecode(title).Replace("\n", " ").Trim();
+                desc = WebUtility.HtmlDecode(desc).Replace("\n", " ").Trim();
+
+                Console.WriteLine(title);
+                Console.WriteLine("Изображение: " + src);
+                Console.WriteLine("Описание: " + desc);
+                Console.WriteLine(new string('-', 70));
+            }
+        }
+
+        // Заглушка — если нет сети
+        static void UseSampleData()
+        {
+            Console.WriteLine("\nИспользуется пример новостей (сайт недоступен):");
+            string sample = @"
+                <div class='news'>
+                    <img src='https://www.permaviat.ru/_res/news/1189img.jpg'>
+                    <div class='name'>День открытых дверей</div>
+                    <div>15 декабря приглашаем всех абитуриентов и родителей!</div>
+                </div>
+                <div class='news'>
+                    <img src='https://www.permaviat.ru/_res/news_gallery/457pic.jpg'>
+                    <div class='name'>Слет первых «Будь здоров!»</div>
+                    <div>Наши студенты приняли участие в краевом слёте.</div>
+                </div>";
+
+            ParsingHtml(sample);
+        }
+
+        // Отладка в файл
+        private static void SetupDebugOutputToFile()
+        {
+            var listener = new TextWriterTraceListener("debug_log.txt");
+            Debug.Listeners.Clear();
+            Debug.Listeners.Add(listener);
+            Debug.AutoFlush = true;
+            Debug.WriteLine($"=== Практическая №7 | Запуск: {DateTime.Now:yyyy-MM-dd HH:mm:ss} ===");
+        }
+    }
+}
+
+
+================================================================================
+FILE: ConsoleApp1\Properties\AssemblyInfo.cs
+================================================================================
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+
+// Общие сведения об этой сборке предоставляются следующим набором
+// набора атрибутов. Измените значения этих атрибутов для изменения сведений,
+// связанные с этой сборкой.
+[assembly: AssemblyTitle("ConsoleApp1")]
+[assembly: AssemblyDescription("")]
+[assembly: AssemblyConfiguration("")]
+[assembly: AssemblyCompany("")]
+[assembly: AssemblyProduct("ConsoleApp1")]
+[assembly: AssemblyCopyright("Copyright ©  2025")]
+[assembly: AssemblyTrademark("")]
+[assembly: AssemblyCulture("")]
+
+// Установка значения False для параметра ComVisible делает типы в этой сборке невидимыми
+// для компонентов COM. Если необходимо обратиться к типу в этой сборке через
+// из модели COM задайте для атрибута ComVisible этого типа значение true.
+[assembly: ComVisible(false)]
+
+// Следующий GUID представляет идентификатор typelib, если этот проект доступен из модели COM
+[assembly: Guid("5a24f983-50f5-4826-a348-bc6b61a42253")]
+
+// Сведения о версии сборки состоят из указанных ниже четырех значений:
+//
+//      Основной номер версии
+//      Дополнительный номер версии
+//      Номер сборки
+//      Номер редакции
+//
+[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyFileVersion("1.0.0.0")]
+
+
+
